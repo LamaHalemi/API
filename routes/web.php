@@ -1,0 +1,16 @@
+<?php
+
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', function () {
+    return view('signup');
+});
+Route::get('/signin', function () {
+    return view('auth.signin');
+})->name('sign-in');
+
+
+Auth::routes();
+
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
